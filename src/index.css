@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  /* =========================================================
+     R × I — Nocturne Editorial Design Tokens (Tailwind v4)
+     ========================================================= */
+
+  /* Canvas & Surface Tiers */
+  --color-background: #090E18;
+  --color-canvas-base: #090E18;
+  --color-surface: #0E131E;
+  --color-surface-dim: #0E131E;
+  --color-surface-bright: #343945;
+  --color-surface-container-lowest: #090E18;
+  --color-surface-container-low: #171C26;
+  --color-surface-container: #1B202A;
+  --color-surface-container-high: #252A35;
+  --color-surface-container-highest: #303540;
+  --color-surface-variant: #303540;
+  --color-secondary-surface: #111B2B;
+  --color-card: #17243A;
+
+  /* Structural Borders & Outlines */
+  --color-border: #243B5B;
+  --color-line-hairline: #1E2E47;
+  --color-outline: #8C90A0;
+  --color-outline-variant: #424655;
+
+  /* Kinetic Accents & Editorial Primaries */
+  --color-accent: #3978FF;
+  --color-accent-hover: #2965EB;
+  --color-primary: #B2C5FF;
+  --color-on-primary: #002B74;
+  --color-primary-container: #5D8BFF;
+  --color-on-primary-container: #002566;
+  --color-primary-fixed: #DAE2FF;
+  --color-primary-fixed-dim: #B2C5FF;
+  --color-inverse-primary: #0055D4;
+
+  --color-secondary: #BAC7E4;
+  --color-on-secondary: #243147;
+  --color-secondary-container: #3A475F;
+  --color-on-secondary-container: #A8B5D2;
+
+  --color-tertiary: #B1C8EF;
+  --color-on-tertiary: #193150;
+  --color-tertiary-container: #7B92B6;
+  --color-on-tertiary-container: #112A49;
+
+  /* Text Hierarchy */
+  --color-text-main: #E8EDF6;
+  --color-on-surface: #DEE2F1;
+  --color-on-surface-variant: #C2C6D7;
+  --color-text-muted: #9AA9BD;
+
+  /* Semantic Feedback */
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-error-container: #93000A;
+  --color-on-error-container: #FFDAD6;
+
+  /* Typography Families */
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", serif;
+  --font-arabic-sans: "Noto Sans Arabic", "Inter", sans-serif;
+
+  /* Spacing Scale (Editorial Grid & Rhythm) */
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 3rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-gutter-desktop: 2.5rem;
+  --spacing-margin: 1.25rem;
+  --spacing-margin-tablet: 2.5rem;
+  --spacing-margin-desktop: 5rem;
+
+  /* Radii (Controlled Architectural Softness) */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  /* Chromatic Glows & Elevation */
+  --shadow-glow-accent: 0 0 24px rgba(57, 120, 255, 0.35);
+  --shadow-glow-accent-strong: 0 0 36px rgba(57, 120, 255, 0.5);
+  --shadow-card-halo: 0 0 40px rgba(57, 120, 255, 0.12);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-text-main);
+    background-color: var(--color-background);
+    scroll-behavior: smooth;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-text-main);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+}
+
+/* =========================================================
+   Multilingual & Bidirectional (BiDi) RTL Typography Rules
+   ========================================================= */
+
+[dir="rtl"] body {
+  font-family: var(--font-arabic-sans);
+  line-height: 1.7;
+}
+
+[dir="rtl"] .font-heading {
+  font-family: var(--font-arabic);
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+[dir="rtl"] .icon-directional {
+  transform: scaleX(-1);
+}
+
+/* Preserve strict LTR ordering for phone numbers & R × I monogram in RTL */
+.ltr-preserve {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* French editorial display line-height compensation (+4px for accented capitals) */
+[lang="fr"] .editorial-display {
+  line-height: calc(1em + 12px);
+}
+
+/* =========================================================
+   Custom Scrollbars (Nocturne Editorial)
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090E18;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #243B5B;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3978FF;
+}

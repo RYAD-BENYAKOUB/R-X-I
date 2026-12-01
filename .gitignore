@@ -1,0 +1,39 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+dist-ssr/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Vercel & Deployment Artifacts
+.vercel/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Design Archives & Mockup Exports (Do not publish)
+stitch_r_i_design_system/
+**/stitch_r_i_design_system/
+
+# OS & Editor Temporary Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.local
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
